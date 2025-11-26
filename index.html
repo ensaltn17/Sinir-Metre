@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sinir Metre</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+    <link rel="apple-touch-icon" href="assets/icon.svg">
+
+    <!-- Mobile Web App Capable -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0f1115">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <header>
+            <img src="assets/icon.svg" alt="Sinir Metre Logo" class="app-logo" width="60" height="60">
+            <h1>Sinir Metre</h1>
+            <p class="subtitle">Günlük Öfke Takibi</p>
+        </header>
+
+        <main>
+            <!-- Circular Progress Meter -->
+            <div class="meter-container">
+                <div class="circle-bg"></div>
+                <svg class="progress-ring" width="240" height="240">
+                    <circle class="progress-ring__circle" stroke="var(--primary-color)" stroke-width="12"
+                        fill="transparent" r="108" cx="120" cy="120" />
+                </svg>
+                <div class="meter-value">
+                    <span id="anger-percentage">0</span><span class="percent">%</span>
+                    <span class="status-text" id="status-text">Sakin</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="actions">
+                <button class="btn btn-daily" onclick="addReason('daily')">
+                    <span class="icon">📅</span>
+                    <span class="label">Günlük Sebep (+%3)</span>
+                    <span class="desc">Trafik, İş, Hava...</span>
+                </button>
+                <button class="btn btn-special" onclick="addReason('special')">
+                    <span class="icon">🔥</span>
+                    <span class="label">Özel Sebep (+%5)</span>
+                    <span class="desc">Aile, Sevgili, Tartışma...</span>
+                </button>
+            </div>
+
+            <!-- History Log -->
+            <div class="history-section">
+                <h3>Son Kayıtlar</h3>
+                <ul id="history-list" class="history-list">
+                    <!-- Logs will be injected here -->
+                </ul>
+                <button class="btn-clear-history" onclick="clearHistory()">Geçmişi Temizle</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Reason Selection Modal -->
+    <div id="reason-modal" class="modal hidden">
+        <div class="modal-content reason-content">
+            <h2 id="reason-title">Sebep Seç</h2>
+            <div id="reason-list" class="reason-list">
+                <!-- Buttons will be injected here -->
+            </div>
+            <button class="btn-close" onclick="closeReasonModal()">İptal</button>
+        </div>
+    </div>
+
+    <!-- Full Screen Warning Modal -->
+    <div id="warning-modal" class="modal hidden">
+        <div id="hearts-container" class="hearts-container"></div>
+        <div class="modal-content">
+            <div class="warning-icon">⚠️</div>
+            <h2>SİNİR METRE DOLDU!</h2>
+            <p>Şu an çok gerginsin. Lütfen derin bir nefes al ve rahatla.</p>
+            <button class="btn btn-relax" onclick="relax()">
+                RAHATLADIM
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
